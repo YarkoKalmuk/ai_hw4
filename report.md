@@ -27,8 +27,6 @@ For evaluation, the training dataset was divided into:
 - Training portion: 1,220 examples (80%).
 - Validation portion: 306 examples (20%).
 
-A stratified split with `random_state=42` was used to preserve the distribution of mathematical skills across both subsets. The same validation split was used for all MamayLM prompting experiments to ensure a fair comparison.
-
 ## 3. Experimental Setup
 
 MamayLM-Gemma-3-4B-IT was loaded using Hugging Face Transformers with 4-bit NF4 quantization and FP32 computation.
@@ -37,9 +35,9 @@ The experiments were conducted in Google Colab using a GPU environment.
 
 The main evaluation metric was **accuracy**, calculated as:
 
-\[
-Accuracy = \frac{\text{Number of correct predictions}}{\text{Total predictions}} \times 100\%
-\]
+$$
+\text{Accuracy} = \frac{\text{Number of correct predictions}}{\text{Total predictions}} \times 100\%
+$$
 
 Predicted answers were extracted from model responses and normalized before comparison with the expected answers. Normalization handled decimal separators and equivalent fraction representations.
 
@@ -118,17 +116,16 @@ However, verification did not eliminate all errors. The model could still misund
 
 For the final test predictions, MamayLM was used with a shorter answer-oriented prompt that instructed the model to solve the problem, verify the calculation, and return the final numerical answer.
 
-Predictions were generated in batches of eight to reduce inference overhead. Progress was periodically saved to Google Drive to allow recovery if the runtime disconnected.
-
 The final submission contained 3,561 predictions, corresponding to all test examples. Missing answers were retried using the same model.
 
 The resulting CSV file contained the required `id` and `answer` columns.
 
-**Kaggle public score:** [INSERT SCORE AFTER KAGGLE EVALUATION]
+**Kaggle public score:** 0.55034
+
 
 ## 7. Limitations
 
-Several limitations should be considered:
+Several limitations should be considered (some due to time constraints):
 
 - Only one model was fully evaluated using the three prompting strategies described above.
 - The validation set contained 306 examples, so per-skill results may be unstable for categories with few examples.
@@ -157,9 +154,3 @@ The experiments were performed using:
 - BitsAndBytes
 - Scikit-learn
 - Pandas
-
-The validation split used `random_state=42`.
-
-The project notebook and experiment results are available in the accompanying public GitHub repository.
-
-Model: [INSA
